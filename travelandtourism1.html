@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust Travel - Premium Destinations & Hotels</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary:#0a192f; --secondary:#c5a880; --text-main:#333; --text-light:#666; --bg-light:#f8f9fa; --white:#fff; --transition:all 0.3s ease; }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Inter', sans-serif; line-height:1.6; color:var(--text-main); overflow-x:hidden; }
+        h1, h2, h3, h4 { font-family:'Playfair Display', serif; color:var(--primary); }
+        .container { max-width:1280px; margin:0 auto; padding:0 24px; }
+        /* Header */
+        header { background:rgba(10,25,47,0.95); backdrop-filter:blur(10px); padding:1rem 0; position:fixed; width:100%; top:0; z-index:1000; box-shadow:0 4px 30px rgba(0,0,0,0.1); }
+        nav { display:flex; justify-content:space-between; align-items:center; }
+        .logo { font-family:'Playfair Display', serif; font-size:2rem; font-weight:700; color:var(--secondary); text-decoration:none; display:flex; align-items:center; gap:10px; }
+        .nav-links { display:flex; list-style:none; gap:2.5rem; align-items:center; }
+        .nav-links a { color:var(--white); text-decoration:none; font-size:0.95rem; font-weight:500; text-transform:uppercase; transition:var(--transition); }
+        .nav-links a:hover { color:var(--secondary); }
+        .book-btn { background:var(--secondary); color:var(--primary) !important; padding:10px 24px; border-radius:30px; font-weight:600 !important; }
+        .book-btn:hover { background:var(--white); transform:translateY(-2px); }
+        /* Hero */
+        .hero { position:relative; height:100vh; display:flex; align-items:center; justify-content:center; text-align:center; padding-top:80px; }
+        .hero::before { content:''; position:absolute; top:0; left:0; width:100%; height:100%; background:linear-gradient(rgba(10,25,47,0.8), rgba(10,25,47,0.4)), url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=2000&q=80') center/cover fixed; z-index:-1; }
+        .hero-content h1 { font-size:5rem; color:var(--white); margin-bottom:1.5rem; }
+        .hero-content h1 span { font-style:italic; color:var(--secondary); }
+        .hero-content p { font-size:1.25rem; color:var(--white); margin-bottom:2.5rem; font-weight:300; }
+        .cta-button { background:var(--secondary); color:var(--primary); padding:18px 40px; border-radius:50px; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:10px; transition:var(--transition); text-transform:uppercase; }
+        .cta-button:hover { background:var(--white); transform:translateY(-3px); }
+        /* Grid */
+        section { padding:6rem 0; }
+        .section-header { text-align:center; margin-bottom:4rem; }
+        .section-subtitle { color:var(--secondary); font-weight:600; text-transform:uppercase; font-size:0.9rem; display:block; margin-bottom:10px; }
+        .section-title { font-size:3rem; position:relative; display:inline-block; padding-bottom:15px; }
+        .section-title::after { content:''; position:absolute; bottom:0; left:50%; transform:translateX(-50%); width:80px; height:3px; background:var(--secondary); }
+        .cards-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:2.5rem; }
+        /* Card */
+        .card { background:var(--white); border-radius:16px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.05); transition:var(--transition); display:flex; flex-direction:column; border:1px solid #eee; }
+        .card:hover { transform:translateY(-10px); box-shadow:0 20px 40px rgba(0,0,0,0.1); border-color:rgba(197,168,128,0.3); }
+        .card-img-wrapper { position:relative; height:250px; overflow:hidden; }
+        .card-img { width:100%; height:100%; object-fit:cover; transition:transform 0.6s ease; }
+        .card:hover .card-img { transform:scale(1.1); }
+        .card-badge { position:absolute; top:20px; right:20px; background:rgba(255,255,255,0.9); padding:6px 12px; border-radius:30px; font-size:0.85rem; font-weight:600; display:flex; gap:5px; align-items:center; color:var(--primary); }
+        .card-badge i { color:#f1c40f; }
+        .card-content { padding:2rem; flex-grow:1; display:flex; flex-direction:column; }
+        .location { color:var(--secondary); font-size:0.9rem; font-weight:500; margin-bottom:8px; text-transform:uppercase; }
+        .card-title { font-size:1.5rem; margin-bottom:1rem; }
+        .card-desc { color:var(--text-light); margin-bottom:1.5rem; flex-grow:1; }
+        .card-features { display:flex; gap:8px; flex-wrap:wrap; padding-bottom:1.5rem; border-bottom:1px solid #eee; margin-bottom:1.5rem; }
+        .feature-tag { background:var(--bg-light); padding:6px 12px; border-radius:4px; font-size:0.8rem; font-weight:500; display:flex; gap:6px; align-items:center; }
+        .card-footer { display:flex; justify-content:space-between; align-items:center; margin-top:auto; }
+        .price-label { font-size:0.8rem; color:var(--text-light); text-transform:uppercase; display:block; }
+        .price-value { font-size:1.25rem; font-weight:600; font-family:'Playfair Display', serif; color:var(--primary); }
+        .explore-btn { color:var(--primary); font-weight:600; text-decoration:none; display:flex; gap:8px; align-items:center; }
+        /* Hotels */
+        .hotels-section { background:var(--primary); color:var(--white); }
+        .hotels-section .section-title, .hotels-section .section-title::after { color:var(--white); }
+        .hotels-section .section-title::after { background:var(--secondary); }
+        /* Footer */
+        footer { background:var(--primary); color:rgba(255,255,255,0.7); padding:4rem 0 2rem; }
+        .footer-content { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; margin-bottom:3rem; }
+        .footer-logo { font-family:'Playfair Display', serif; font-size:2rem; color:var(--white); text-decoration:none; }
+        .footer-logo span { color:var(--secondary); }
+        .social-links { display:flex; gap:15px; margin-top:1rem; }
+        .social-links a { width:40px; height:40px; background:rgba(255,255,255,0.05); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--white); text-decoration:none; transition:var(--transition); }
+        .social-links a:hover { background:var(--secondary); color:var(--primary); }
+        .footer-heading { color:var(--white); margin-bottom:1rem; font-family:'Playfair Display', serif; }
+        .footer-links { list-style:none; }
+        .footer-links a { color:rgba(255,255,255,0.7); text-decoration:none; transition:var(--transition); }
+        .footer-links a:hover { color:var(--secondary); }
+        @media (max-width:768px) {
+            .hero-content h1 { font-size:3rem; }
+            .nav-links { display:none; }
+            .cards-grid { grid-template-columns:1fr; }
+            .footer-content { grid-template-columns:1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header id="main-header">
+        <nav class="container">
+            <a href="#" class="logo"><i class="fa-solid fa-compass"></i> Wanderlust</a>
+            <ul class="nav-links">
+                <li><a href="#destinations">Destinations</a></li>
+                <li><a href="#hotels">Luxury Hotels</a></li>
+                <li><a href="#festivals">Festivals</a></li>
+                <li><a href="#contact" class="book-btn">Book Now</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Discover the World's <span>Wonders</span></h1>
+            <p>Curated experiences, breathtaking destinations, and unparalleled luxury. Your unforgettable journey begins with us.</p>
+            <a href="#destinations" class="cta-button">Start Exploring <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <main>
+        <section id="destinations" class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Exquisite Locations</span>
+                <h2 class="section-title">Popular Destinations</h2>
+            </div>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&q=80&w=800" alt="Swiss Alps" class="card-img">
+                        <div class="card-badge"><i class="fa-solid fa-star"></i> 4.9/5</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="location"><i class="fa-solid fa-map-pin"></i> Switzerland</div>
+                        <h3 class="card-title">The Majestic Swiss Alps</h3>
+                        <p class="card-desc">Experience breathtaking mountain views, pristine lakes, and charming alpine villages. Perfect for skiing, hiking, and scenic train rides.</p>
+                        <div class="card-features">
+                            <span class="feature-tag"><i class="fa-solid fa-person-skiing"></i> Skiing</span>
+                            <span class="feature-tag"><i class="fa-solid fa-mountain"></i> Hiking</span>
+                            <span class="feature-tag"><i class="fa-solid fa-train"></i> Scenic Rails</span>
+                        </div>
+                        <div class="card-footer">
+                            <div><span class="price-label">Starting from</span><span class="price-value">$1,200</span></div>
+                            <a href="#" class="explore-btn">Explore <i class="fa-solid fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&q=80&w=800" alt="Maldives" class="card-img">
+                        <div class="card-badge"><i class="fa-solid fa-star"></i> 5.0/5</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="location"><i class="fa-solid fa-map-pin"></i> Indian Ocean</div>
+                        <h3 class="card-title">Maldives Island Paradise</h3>
+                        <p class="card-desc">Paradise on Earth with crystal-clear waters, white sandy beaches, and luxury overwater bungalows. Ultimate relaxation awaits.</p>
+                        <div class="card-features">
+                            <span class="feature-tag"><i class="fa-solid fa-water-ladder"></i> Diving</span>
+                            <span class="feature-tag"><i class="fa-solid fa-umbrella-beach"></i> Private Beach</span>
+                            <span class="feature-tag"><i class="fa-solid fa-spa"></i> Spa</span>
+                        </div>
+                        <div class="card-footer">
+                            <div><span class="price-label">Starting from</span><span class="price-value">$2,500</span></div>
+                            <a href="#" class="explore-btn">Explore <i class="fa-solid fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&q=80&w=800" alt="Santorini" class="card-img">
+                        <div class="card-badge"><i class="fa-solid fa-star"></i> 4.8/5</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="location"><i class="fa-solid fa-map-pin"></i> Greece</div>
+                        <h3 class="card-title">Santorini Sunsets</h3>
+                        <p class="card-desc">Iconic white-washed buildings, stunning sunsets, and rich history. Enjoy the Mediterranean lifestyle on this volcanic island.</p>
+                        <div class="card-features">
+                            <span class="feature-tag"><i class="fa-solid fa-wine-glass"></i> Wine Tours</span>
+                            <span class="feature-tag"><i class="fa-solid fa-sun"></i> Sunset Views</span>
+                            <span class="feature-tag"><i class="fa-solid fa-landmark"></i> History</span>
+                        </div>
+                        <div class="card-footer">
+                            <div><span class="price-label">Starting from</span><span class="price-value">$1,800</span></div>
+                            <a href="#" class="explore-btn">Explore <i class="fa-solid fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="hotels" class="hotels-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle" style="color:var(--secondary)">Unrivaled Comfort</span>
+                    <h2 class="section-title">Luxury Accommodations</h2>
+                </div>
+                <div class="cards-grid">
+                    <div class="card" style="border:none;">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1542314831-c6a4d14fff8e?auto=format&fit=crop&q=80&w=800" alt="Resort" class="card-img">
+                            <div class="card-badge" style="background:var(--primary); color:var(--secondary);"><i class="fa-solid fa-star"></i> 5 Star</div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Grand Palace Resort</h3>
+                            <p class="card-desc">Luxury resort offering an oasis of tranquility with world-class spa facilities and Michelin-starred dining.</p>
+                            <div class="card-features">
+                                <span class="feature-tag"><i class="fa-solid fa-bell-concierge"></i> Butler Service</span>
+                                <span class="feature-tag"><i class="fa-solid fa-person-swimming"></i> Infinity Pool</span>
+                            </div>
+                            <div class="card-footer">
+                                <div><span class="price-label">Per Night</span><span class="price-value">$450</span></div>
+                                <a href="#" class="explore-btn" style="background:var(--primary); color:var(--white); padding:8px 20px; border-radius:4px;">Book Room</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card" style="border:none;">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=800" alt="Lodge" class="card-img">
+                            <div class="card-badge" style="background:var(--primary); color:var(--secondary);"><i class="fa-solid fa-star"></i> 5 Star</div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Alpine Luxury Lodge</h3>
+                            <p class="card-desc">Mountain retreat with panoramic views. Premium amenities tailored for adventure seekers and relaxation enthusiasts alike.</p>
+                            <div class="card-features">
+                                <span class="feature-tag"><i class="fa-solid fa-person-skiing"></i> Ski-in/out</span>
+                                <span class="feature-tag"><i class="fa-solid fa-hot-tub-person"></i> Heated Pool</span>
+                            </div>
+                            <div class="card-footer">
+                                <div><span class="price-label">Per Night</span><span class="price-value">$380</span></div>
+                                <a href="#" class="explore-btn" style="background:var(--primary); color:var(--white); padding:8px 20px; border-radius:4px;">Book Room</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="festivals" class="festivals-section container">
+            <div class="section-header">
+                <span class="section-subtitle">Vibrant Culture</span>
+                <h2 class="section-title">Global Festivals</h2>
+            </div>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <div class="card-badge" style="top:20px; left:20px; right:auto; background:var(--primary); color:var(--white);">Mar <span style="color:var(--secondary); font-family:'Playfair Display', serif; display:block; font-size:1.2rem;">15</span></div>
+                        <img src="https://images.unsplash.com/photo-1516053641399-5660f64c1bd1?auto=format&fit=crop&q=80&w=800" alt="Venice Carnival" class="card-img">
+                    </div>
+                    <div class="card-content">
+                        <div class="location"><i class="fa-solid fa-map-pin"></i> Venice, Italy</div>
+                        <h3 class="card-title">Venice Carnival</h3>
+                        <p class="card-desc">Elaborate masks, stunning costumes, and centuries-old traditions. Join masked balls and gondola parades.</p>
+                        <div class="card-features">
+                            <span class="feature-tag"><i class="fa-solid fa-mask"></i> Costumes</span>
+                            <span class="feature-tag"><i class="fa-solid fa-music"></i> Music</span>
+                        </div>
+                        <div class="card-footer">
+                            <div><span class="price-label">Duration</span><span class="price-value">10 Days</span></div>
+                            <a href="#" class="explore-btn">Details <i class="fa-solid fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <div class="card-badge" style="top:20px; left:20px; right:auto; background:var(--primary); color:var(--white);">Apr <span style="color:var(--secondary); font-family:'Playfair Display', serif; display:block; font-size:1.2rem;">01</span></div>
+                        <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&q=80&w=800" alt="Cherry Blossom" class="card-img">
+                    </div>
+                    <div class="card-content">
+                        <div class="location"><i class="fa-solid fa-map-pin"></i> Kyoto, Japan</div>
+                        <h3 class="card-title">Cherry Blossom Festival</h3>
+                        <p class="card-desc">Witness breathtaking cherry blossoms in full bloom. Traditional hanami parties and tea ceremonies celebrate spring.</p>
+                        <div class="card-features">
+                            <span class="feature-tag"><i class="fa-solid fa-leaf"></i> Nature</span>
+                            <span class="feature-tag"><i class="fa-solid fa-mug-hot"></i> Tea Ceremony</span>
+                        </div>
+                        <div class="card-footer">
+                            <div><span class="price-label">Duration</span><span class="price-value">1 Month</span></div>
+                            <a href="#" class="explore-btn">Details <i class="fa-solid fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <div class="card-badge" style="top:20px; left:20px; right:auto; background:var(--primary); color:var(--white);">Sep <span style="color:var(--secondary); font-family:'Playfair Display', serif; display:block; font-size:1.2rem;">16</span></div>
+                        <img src="https://images.unsplash.com/photo-1543362906-acfc16c67564?auto=format&fit=crop&q=80&w=800" alt="Oktoberfest" class="card-img">
+                    </div>
+                    <div class="card-content">
+                        <div class="location"><i class="fa-solid fa-map-pin"></i> Munich, Germany</div>
+                        <h3 class="card-title">Munich Oktoberfest</h3>
+                        <p class="card-desc">The world's largest Volksfest featuring traditional Bavarian culture, amusement rides, and famous beer tents.</p>
+                        <div class="card-features">
+                            <span class="feature-tag"><i class="fa-solid fa-beer-mug-empty"></i> Beer Tasting</span>
+                            <span class="feature-tag"><i class="fa-solid fa-drumstick-bite"></i> Food</span>
+                        </div>
+                        <div class="card-footer">
+                            <div><span class="price-label">Duration</span><span class="price-value">16 Days</span></div>
+                            <a href="#" class="explore-btn">Details <i class="fa-solid fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <a href="#" class="footer-logo">Wander<span>lust</span></a>
+                    <p style="margin-bottom:1.5rem;">Crafting unforgettable journeys and providing ultimate luxury experiences across the globe.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#destinations">Destinations</a></li>
+                        <li><a href="#hotels">Luxury Hotels</a></li>
+                        <li><a href="#festivals">Festivals</a></li>
+                        <li><a href="#">Travel Guides</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-heading">Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-heading">Newsletter</h4>
+                    <p style="margin-bottom: 15px; font-size: 0.9rem;">Subscribe for latest travel news and deals.</p>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="email" placeholder="Email" style="padding: 10px; border: none; border-radius: 4px; outline: none; flex-grow: 1; width:100%;">
+                        <button style="background: var(--secondary); color: var(--primary); border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; font-weight: bold;"><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                <p>&copy; 2026 Wanderlust Travel. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 50) {
+                header.style.background = 'rgba(10, 25, 47, 0.98)';
+                header.style.borderBottom = '1px solid rgba(255,255,255,0.1)';
+            } else {
+                header.style.background = 'rgba(10, 25, 47, 0.95)';
+                header.style.borderBottom = 'none';
+            }
+        });
+    </script>
+</body>
